@@ -144,6 +144,13 @@ def repair_row(sheet: Image.Image, row: int, count: int, threshold: int, agree_t
 def main() -> None:
     src = Path(sys.argv[1] if len(sys.argv) > 1 else "assets/dario-spritesheet.webp")
     out = Path(sys.argv[2] if len(sys.argv) > 2 else "assets/dario-spritesheet-stable.webp")
+    if not src.exists():
+        sys.exit(
+            f"missing {src}: download the original spritesheet from "
+            "https://codex-pets.net/#/pets/dario (the Dario pet by "
+            "user-6bb09cf5) and pass its path, e.g.:\n"
+            "  python3 scripts/build-sheet-stable.py /path/to/spritesheet.webp"
+        )
     sheet = Image.open(src).convert("RGBA").copy()
     total = 0
     for row, spec in SETS.items():
